@@ -283,7 +283,7 @@ def launch_browser():
 
 
 def scrape_dakar_auto(nb_pages, progress_bar):
-    # create the table in the database before scraping (as in class)
+    # create the table in the database before scraping
     conn = sqlite3.connect(DATABASE)
     c = conn.cursor()
     c.execute('''DROP TABLE IF EXISTS dakar_auto_app_scraped''')
@@ -350,7 +350,7 @@ def clean_dakar_auto(df):
 
 
 def scrape_gaaraas(nb_pages, progress_bar):
-    # create the table in the database before scraping (as in class)
+    # create the table in the database before scraping
     conn = sqlite3.connect(DATABASE)
     c = conn.cursor()
     c.execute('''DROP TABLE IF EXISTS gaaraas_app_scraped''')
@@ -422,7 +422,7 @@ def read_from_database(table):
     return df
 
 
-# Function to load (display) the data, as in class
+# Function to load (display) the data
 def load_(dataframe, title, key):
     if st.button(title, key=key, icon=':material/table_view:'):
         st.write('Data dimension: ' + str(dataframe.shape[0]) + ' rows and ' + str(dataframe.shape[1]) + ' columns.')
@@ -852,7 +852,7 @@ def page_scraper(nb_pages):
          'through every page, each car is saved to the SQL database as it is found, then the data is cleaned.',
          ['20 cars per page', 'Saved to SQL', 'Automatic cleaning', 'CSV export'], photo=photo(4))
 
-    # one button per source (as in class)
+    # one button per source
     sources = [('Dakar-Auto', 'D', 'Cars for sale in Senegal · 11 variables · up to 2 780 pages', 2780),
                ('Gaaraas', 'G', 'Dakar car listings · 7 variables · up to 100 pages', 100)]
     covers = {'Dakar-Auto': photo(7), 'Gaaraas': None}
