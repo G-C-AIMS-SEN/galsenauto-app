@@ -1,0 +1,67 @@
+{
+ "_id": "gaaraas",
+ "startUrl": [
+  "https://www.gaaraas.com/fr/users/dakar-auto?page=[1-100]"
+ ],
+ "selectors": [
+  {
+   "id": "car",
+   "parentSelectors": [
+    "_root"
+   ],
+   "type": "SelectorElement",
+   "selector": "a.common-ad-card",
+   "multiple": true
+  },
+  {
+   "id": "title",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "h4",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "price",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "span.price",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "mileage",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "div.ad-vehicle-mileage div.value",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "gearbox",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "div.transmission span",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "region",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "div.location",
+   "multiple": false,
+   "regex": ""
+  }
+ ]
+}

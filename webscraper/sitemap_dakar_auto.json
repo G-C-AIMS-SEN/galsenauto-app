@@ -1,0 +1,106 @@
+{
+ "_id": "dakar_auto",
+ "startUrl": [
+  "https://dakar-auto.com/senegal/voitures-4?&page=[1-2780]"
+ ],
+ "selectors": [
+  {
+   "id": "car",
+   "parentSelectors": [
+    "_root"
+   ],
+   "type": "SelectorElement",
+   "selector": "div.listing-card",
+   "multiple": true
+  },
+  {
+   "id": "title",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "h2.listing-card__header__title a",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "condition",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "small.badge",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "category",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "h4.listing-card__header__category",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "price",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "h3.listing-card__header__price",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "mileage",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "li.listing-card__attribute:has(.icon-road-perspective)",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "transmission",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "li.listing-card__attribute:has(.icon-gear-icon)",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "fuel",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "li.listing-card__attribute:has(.icon-fuel)",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "owner",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorText",
+   "selector": "p.time-author a",
+   "multiple": false,
+   "regex": ""
+  },
+  {
+   "id": "image_url",
+   "parentSelectors": [
+    "car"
+   ],
+   "type": "SelectorImage",
+   "selector": "img",
+   "multiple": false
+  }
+ ]
+}

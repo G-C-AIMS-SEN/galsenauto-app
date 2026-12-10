@@ -1,0 +1,4 @@
+.ipynb_checkpoints/
+__pycache__/
+*.log
+GUIDE_ETAPES_MANUELLES.md

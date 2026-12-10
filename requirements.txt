@@ -1,0 +1,4 @@
+pandas
+selenium
+altair>=5
+streamlit>=1.50.0
