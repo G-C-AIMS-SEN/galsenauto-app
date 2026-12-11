@@ -3,7 +3,7 @@
 Web scraping, data cleaning and deployment of a Streamlit application on cars for sale in Senegal.
 
 * **Deployed app:** https://galsenauto.streamlit.app/
-* **Video:** _(link)_
+* **Video:** https://drive.google.com/file/d/11xlAqoJIrVxMBgt_HrYQ6Ekq22jq6lzu/view?usp=sharing
 
 ## Data sources
 
