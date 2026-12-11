@@ -342,9 +342,9 @@ def clean_dakar_auto(df):
                 words = title.split()
                 brand = words[0]
                 model = " ".join(words[1:-1])
-                # a year before 1950 is not a real year (e.g. 0)
+                # a year before 1950 or after 2026 is not a real year (e.g. 0 or 20072008)
                 year = pd.to_numeric(words[-1], errors='coerce')
-                if year < 1950:
+                if year < 1950 or year > 2026:
                     year = None
             # price: remove 'F CFA' and the spaces, then convert into a number
             price = pd.to_numeric("".join(df['price'][i].replace('F CFA', '').split()), errors='coerce')
