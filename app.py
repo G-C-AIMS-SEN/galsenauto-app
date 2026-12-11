@@ -323,30 +323,59 @@ def scrape_dakar_auto(nb_pages, progress_bar):
 
 
 def clean_dakar_auto(df):
-    df_clean = df.copy().drop_duplicates().reset_index(drop=True)
-    # some long titles are cut by the website with '...': the year is then missing
-    truncated = df_clean['title'].str.endswith('...')
-    df_clean['title'] = df_clean['title'].str.replace('...', '', regex=False).str.strip()
-    df_clean['brand'] = df_clean['title'].str.split().str[0]
-    df_clean['model'] = df_clean['title'].str.split().str[1:-1].str.join(' ')
-    df_clean.loc[truncated, 'model'] = df_clean.loc[truncated, 'title'].str.split().str[1:].str.join(' ')
-    df_clean['year'] = pd.to_numeric(df_clean['title'].str.split().str[-1], errors='coerce')
-    df_clean['category'] = df_clean.apply(lambda row: row['category'].replace(row['condition'], '').strip(), axis=1)
-    df_clean['price'] = df_clean['price'].str.replace('F CFA', '').str.replace(' ', '').str.replace(' ', '')
-    df_clean['price'] = pd.to_numeric(df_clean['price'], errors='coerce')
-    df_clean['mileage'] = df_clean['mileage'].str.replace('km', '').str.replace(' ', '')
-    df_clean['mileage'] = pd.to_numeric(df_clean['mileage'], errors='coerce')
-    df_clean['owner'] = df_clean['owner'].str.replace('Par ', '').str.strip()
-    # unrealistic values are replaced by missing values
-    df_clean.loc[df_clean['price'] < 300000, 'price'] = None
-    df_clean.loc[(df_clean['mileage'] < 100) & (df_clean['condition'] != 'Neuf'), 'mileage'] = None
-    df_clean.loc[df_clean['year'] < 1950, 'year'] = None
-    df_clean.loc[df_clean['mileage'] > 1000000, 'mileage'] = None
-    df_clean.loc[df_clean['price'] > 500000000, 'price'] = None
-    for column in ['year', 'price', 'mileage']:
-        df_clean[column] = df_clean[column].astype('Int64')
-    return df_clean[['brand', 'model', 'year', 'condition', 'price', 'mileage', 'transmission',
-                     'fuel', 'owner', 'image_url', 'category']]
+    # Check the existence of duplicated values and remove the duplicated cars
+    df = df.drop_duplicates().reset_index(drop=True)
+    # clean the data of all the cars
+    data = []
+    for i in range(len(df)):
+        try:
+            # the title looks like 'Hyundai Tucson 2013' (brand + model + year)
+            title = df['title'][i]
+            condition = df['condition'][i]
+            # some long titles are cut by the website with '...': the year is then missing
+            if title.endswith('...'):
+                words = title.replace('...', '').split()
+                brand = words[0]
+                model = " ".join(words[1:])
+                year = None
+            else:
+                words = title.split()
+                brand = words[0]
+                model = " ".join(words[1:-1])
+                # a year before 1950 is not a real year (e.g. 0)
+                year = pd.to_numeric(words[-1], errors='coerce')
+                if year < 1950:
+                    year = None
+            # price: remove 'F CFA' and the spaces, then convert into a number
+            price = pd.to_numeric("".join(df['price'][i].replace('F CFA', '').split()), errors='coerce')
+            if price < 300000 or price > 500000000:
+                price = None
+            # mileage: remove 'km' and the spaces (when it is missing, attributes[1] is the transmission -> NaN)
+            mileage = pd.to_numeric("".join(df['mileage'][i].replace('km', '').split()), errors='coerce')
+            if (mileage < 100 and condition != 'Neuf') or mileage > 1000000:
+                mileage = None
+            dic = {
+                'brand': brand,
+                'model': model,
+                'year': year,
+                'condition': condition,
+                'price': price,
+                'mileage': mileage,
+                'transmission': df['transmission'][i].strip(),
+                'fuel': df['fuel'][i].strip(),
+                'owner': df['owner'][i].replace('Par ', '').strip(),
+                'image_url': df['image_url'][i],
+                'category': df['category'][i].replace(condition, '').strip()
+            }
+            data.append(dic)
+        except:
+            pass
+    df_clean = pd.DataFrame(data)
+    # replace the missing values with the median, then convert into integers
+    for col in ['year', 'price', 'mileage']:
+        df_clean[col] = df_clean[col].fillna(df_clean[col].median())
+        df_clean[col] = df_clean[col].astype(int)
+    return df_clean
 
 
 def scrape_gaaraas(nb_pages, progress_bar):
@@ -384,22 +413,40 @@ def scrape_gaaraas(nb_pages, progress_bar):
 
 
 def clean_gaaraas(df):
-    df_clean = df.copy().drop_duplicates().reset_index(drop=True)
-    df_clean['title'] = df_clean['title'].str.replace('‒', '-')
-    df_clean['year'] = pd.to_numeric(df_clean['title'].str.split().str[0], errors='coerce')
-    df_clean['brand'] = df_clean['title'].str.split().str[1]
-    df_clean['model'] = df_clean['title'].str.split().str[2:].str.join(' ')
-    df_clean['price'] = pd.to_numeric(df_clean['price'].str.replace(' ', ''), errors='coerce')
-    df_clean['mileage'] = df_clean['mileage'].str.upper().str.replace('KM', '').str.replace(' ', '')
-    df_clean['mileage'] = pd.to_numeric(df_clean['mileage'], errors='coerce')
-    df_clean['gearbox'] = df_clean['gearbox'].str.strip()
-    df_clean['region'] = df_clean['region'].str.strip()
-    # unrealistic values are replaced by missing values
-    df_clean.loc[df_clean['price'] < 300000, 'price'] = None
-    df_clean.loc[df_clean['mileage'] < 100, 'mileage'] = None
-    for column in ['year', 'price', 'mileage']:
-        df_clean[column] = df_clean[column].astype('Int64')
-    return df_clean[['brand', 'model', 'year', 'price', 'mileage', 'gearbox', 'region']]
+    # Check the existence of duplicated values and remove the duplicated cars
+    df = df.drop_duplicates().reset_index(drop=True)
+    # clean the data of all the cars
+    data = []
+    for i in range(len(df)):
+        try:
+            # the title looks like '2004 Mercedes‒Benz 190' (year + brand + model)
+            words = df['title'][i].replace('‒', '-').split()
+            # price: remove the spaces, then convert into a number
+            price = pd.to_numeric("".join(df['price'][i].split()), errors='coerce')
+            if price < 300000:
+                price = None
+            # mileage: remove 'KM' and the spaces, then convert into a number
+            mileage = pd.to_numeric("".join(df['mileage'][i].upper().replace('KM', '').split()), errors='coerce')
+            if mileage < 100:
+                mileage = None
+            dic = {
+                'brand': words[1],
+                'model': " ".join(words[2:]),
+                'year': pd.to_numeric(words[0], errors='coerce'),
+                'price': price,
+                'mileage': mileage,
+                'gearbox': df['gearbox'][i].strip(),
+                'region': df['region'][i].strip()
+            }
+            data.append(dic)
+        except:
+            pass
+    df_clean = pd.DataFrame(data)
+    # replace the missing values with the median, then convert into integers
+    for col in ['year', 'price', 'mileage']:
+        df_clean[col] = df_clean[col].fillna(df_clean[col].median())
+        df_clean[col] = df_clean[col].astype(int)
+    return df_clean
 
 
 # ===========================================================================
@@ -583,8 +630,11 @@ def bar_chart(data, category, value, title, value_title, value_format=',.0f'):
 
 
 def price_by_year_chart(df):
-    data = df.dropna(subset=['year', 'price']).groupby('year')['price'].agg(
-        median='median', q1=lambda s: s.quantile(.25), q3=lambda s: s.quantile(.75), count='size').reset_index()
+    prices = df.dropna(subset=['year', 'price']).groupby('year')['price']
+    data = prices.median().reset_index(name='median')
+    data['q1'] = prices.quantile(.25).values
+    data['q3'] = prices.quantile(.75).values
+    data['count'] = prices.size().values
     # years with too few cars are removed (a few listings would make the line jump)
     data = data[data['count'] >= min(30, max(3, len(df) // 200))]
     data['year'] = data['year'].astype(int)
