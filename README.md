@@ -7,7 +7,7 @@ Web scraping, data cleaning and deployment of a Streamlit application on cars fo
 
 ## Data sources
 
-| Source | Url | Pages | Variables |
+| Source | URL | Pages | Variables |
 |---|---|---|---|
 | Dakar-Auto | https://dakar-auto.com/senegal/voitures-4?&page=1 | 1 to the last page | brand, model, year, condition, price, mileage, transmission, fuel, owner, image_url, category |
 | Gaaraas | https://www.gaaraas.com/fr/users/dakar-auto?page=1 | 1 to 100 | brand, model, year, price, mileage, gearbox, region |
