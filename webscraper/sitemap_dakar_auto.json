@@ -1,1 +1,109 @@
-{"_id":"Dakar-auto","startUrl":["https://dakar-auto.com/senegal/voitures-4?&page=[1-2780]"],"selectors":[{"elementLimit":0,"id":"Car","multiple":true,"parentSelectors":["_root"],"scroll":false,"selector":"div.listing-card","type":"SelectorElement"},{"id":"Title","multipleType":"singleColumn","parentSelectors":["Car"],"selector":".listing-card__header__title a","type":"SelectorText","version":2},{"id":"Condition","multipleType":"singleColumn","parentSelectors":["Car"],"selector":"small.badge","type":"SelectorText","version":2},{"id":"Price","multipleType":"singleColumn","parentSelectors":["Car"],"selector":"h3","type":"SelectorText","version":2},{"id":"Mileage","multipleType":"singleColumn","parentSelectors":["Car"],"selector":"li:nth-of-type(2)","type":"SelectorText","version":2},{"id":"Transmission","multipleType":"singleColumn","parentSelectors":["Car"],"selector":"li:nth-of-type(3)","type":"SelectorText","version":2},{"id":"Fuel type","multipleType":"singleColumn","parentSelectors":["Car"],"selector":"li:nth-of-type(4)","type":"SelectorText","version":2},{"id":"Owner (seller)","multipleType":"singleColumn","parentSelectors":["Car"],"selector":".time-author a","type":"SelectorText","version":2},{"id":"Image URL","multipleType":"singleColumn","parentSelectors":["Car"],"selector":"img","type":"SelectorImage","version":2},{"id":"Vehicle category","multipleType":"singleColumn","parentSelectors":["Car"],"selector":"h4.listing-card__header__category","type":"SelectorText","version":2}]}
+{
+  "_id": "Dakar-auto",
+  "startUrl": [
+    "https://dakar-auto.com/senegal/voitures-4?&page=[1-2780]"
+  ],
+  "selectors": [
+    {
+      "elementLimit": 0,
+      "id": "Car",
+      "multiple": true,
+      "parentSelectors": [
+        "_root"
+      ],
+      "scroll": false,
+      "selector": "div.listing-card",
+      "type": "SelectorElement"
+    },
+    {
+      "id": "Title",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "Car"
+      ],
+      "selector": ".listing-card__header__title a",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Condition",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "Car"
+      ],
+      "selector": "small.badge",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Price",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "Car"
+      ],
+      "selector": "h3",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Mileage",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "Car"
+      ],
+      "selector": "li:nth-of-type(2)",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Transmission",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "Car"
+      ],
+      "selector": "li:nth-of-type(3)",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Fuel type",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "Car"
+      ],
+      "selector": "li:nth-of-type(4)",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Owner (seller)",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "Car"
+      ],
+      "selector": ".time-author a",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Image URL",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "Car"
+      ],
+      "selector": "img",
+      "type": "SelectorImage",
+      "version": 2
+    },
+    {
+      "id": "Vehicle category",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "Car"
+      ],
+      "selector": "h4.listing-card__header__category",
+      "type": "SelectorText",
+      "version": 2
+    }
+  ]
+}

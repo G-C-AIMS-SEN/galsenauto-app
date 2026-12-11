@@ -1,1 +1,69 @@
-{"_id":"gaaraas","startUrl":["https://www.gaaraas.com/fr/users/dakar-auto?page=[1-100]"],"selectors":[{"elementLimit":0,"id":"voiture","multiple":true,"parentSelectors":["_root"],"scroll":false,"selector":"a.common-ad-card","type":"SelectorElement"},{"id":"Title","multipleType":"singleColumn","parentSelectors":["voiture"],"selector":"h4","type":"SelectorText","version":2},{"id":"Price","multipleType":"singleColumn","parentSelectors":["voiture"],"selector":"span.price","type":"SelectorText","version":2},{"id":"Mileage","multipleType":"singleColumn","parentSelectors":["voiture"],"selector":".title div","type":"SelectorText","version":2},{"id":"Gearbox type","multipleType":"singleColumn","parentSelectors":["voiture"],"selector":"div.transmission span","type":"SelectorText","version":2},{"id":"Region of sale","multipleType":"singleColumn","parentSelectors":["voiture"],"selector":"div.location","type":"SelectorText","version":2}]}
+{
+  "_id": "gaaraas",
+  "startUrl": [
+    "https://www.gaaraas.com/fr/users/dakar-auto?page=[1-100]"
+  ],
+  "selectors": [
+    {
+      "elementLimit": 0,
+      "id": "voiture",
+      "multiple": true,
+      "parentSelectors": [
+        "_root"
+      ],
+      "scroll": false,
+      "selector": "a.common-ad-card",
+      "type": "SelectorElement"
+    },
+    {
+      "id": "Title",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "voiture"
+      ],
+      "selector": "h4",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Price",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "voiture"
+      ],
+      "selector": "span.price",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Mileage",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "voiture"
+      ],
+      "selector": ".title div",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Gearbox type",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "voiture"
+      ],
+      "selector": "div.transmission span",
+      "type": "SelectorText",
+      "version": 2
+    },
+    {
+      "id": "Region of sale",
+      "multipleType": "singleColumn",
+      "parentSelectors": [
+        "voiture"
+      ],
+      "selector": "div.location",
+      "type": "SelectorText",
+      "version": 2
+    }
+  ]
+}
